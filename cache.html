@@ -73,7 +73,6 @@
     z-index: 1;
   }
 
-  /* Ornamen joystick mengambang di sekitar kartu */
   .joystick-ornaments {
     position: fixed;
     inset: 0;
@@ -125,7 +124,6 @@
     align-items: center;
   }
 
-  /* garis neon es atas + bawah */
   #cache-box::before {
     content: "";
     position: absolute;
@@ -150,7 +148,6 @@
     border-radius: 999px;
   }
 
-  /* Logo diperbesar jadi 150px - kristal es */
   .brand-logo {
     width: 150px;
     height: 150px;
@@ -267,7 +264,6 @@
     position: relative;
   }
 
-  /* animasi kilau bergerak di progress bar */
   #fill::after {
     content: "";
     position: absolute;
@@ -318,7 +314,6 @@
     transform: translateY(-2px);
   }
 
-  /* Ornamen tombol joystick */
   .ps-symbols {
     display: flex;
     justify-content: center;
@@ -343,10 +338,10 @@
     animation: orbPulse 3s ease-in-out infinite;
   }
 
-  .ps-symbols span:nth-child(1) { color: #67e8f9; animation-delay: 0s; }    /* △ */
-  .ps-symbols span:nth-child(2) { color: #f472b6; animation-delay: 0.4s; }  /* ○ */
-  .ps-symbols span:nth-child(3) { color: #a78bfa; animation-delay: 0.8s; }  /* ✕ */
-  .ps-symbols span:nth-child(4) { color: #38bdf8; animation-delay: 1.2s; }  /* □ */
+  .ps-symbols span:nth-child(1) { color: #67e8f9; animation-delay: 0s; }
+  .ps-symbols span:nth-child(2) { color: #f472b6; animation-delay: 0.4s; }
+  .ps-symbols span:nth-child(3) { color: #a78bfa; animation-delay: 0.8s; }
+  .ps-symbols span:nth-child(4) { color: #38bdf8; animation-delay: 1.2s; }
 
   .ps-symbols span:hover {
     transform: scale(1.15) rotate(8deg);
@@ -362,6 +357,131 @@
     0%, 100% { opacity: 1; transform: scale(1); }
     50%      { opacity: 0.4; transform: scale(0.85); }
   }
+
+  /* =========================================
+     STYLING UNTUK LAYAR PIN & KEYPAD (BLOKIR CACHE)
+     ========================================= */
+  #pin-screen {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 10, 20, 0.95);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .pin-title {
+    color: var(--ice-white);
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px var(--ice-glow);
+  }
+
+  /* Tampilan layar PIN (4 kotak) */
+  .pin-display {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .pin-dot {
+    width: 40px;
+    height: 50px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 2px solid var(--ice-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--ice-cyan);
+    box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.2);
+    transition: all 0.1s ease;
+  }
+
+  .pin-dot.active {
+    border-color: var(--ice-cyan);
+    box-shadow: 0 0 15px var(--ice-cyan), inset 0 0 15px rgba(56, 189, 248, 0.3);
+  }
+
+  /* Grid Keypad */
+  .keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .keypad-btn {
+    width: 70px;
+    height: 60px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(103, 232, 249, 0.4);
+    border-radius: 10px;
+    color: var(--ice-white);
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Efek fokus gaya controller PS4 */
+  .keypad-btn:focus, .keypad-btn:hover {
+    outline: none;
+    background: var(--ice-blue);
+    color: #020a14;
+    border-color: var(--ice-cyan);
+    box-shadow: 0 0 20px var(--ice-cyan);
+    transform: scale(1.1);
+    z-index: 2;
+  }
+
+  .keypad-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Tombol Hapus (Del) */
+  .keypad-btn.del {
+    color: #ff2d55;
+    border-color: rgba(255, 45, 85, 0.5);
+    font-size: 1.2rem;
+  }
+  .keypad-btn.del:focus, .keypad-btn.del:hover {
+    background: #ff2d55;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 45, 85, 0.8);
+  }
+
+  .pin-error {
+    color: #ff2d55;
+    font-size: 0.85rem;
+    font-weight: bold;
+    visibility: hidden;
+    text-shadow: 0 0 8px rgba(255, 45, 85, 0.5);
+  }
+
+  .shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+  }
+
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
 </style>
 </head>
 <body>
@@ -376,6 +496,37 @@
 </div>
 
 <div id="cache-box">
+    <!-- LAYAR PIN DENGAN KEYPAD VIRTUAL -->
+    <div id="pin-screen">
+      <div class="pin-title">MASUKKAN PIN CACHE</div>
+      
+      <!-- Kotak Tampilan PIN -->
+      <div class="pin-display" id="pin-display">
+        <div class="pin-dot active" id="dot-1"></div>
+        <div class="pin-dot" id="dot-2"></div>
+        <div class="pin-dot" id="dot-3"></div>
+        <div class="pin-dot" id="dot-4"></div>
+      </div>
+
+      <!-- Keypad Virtual -->
+      <div class="keypad-grid">
+        <button class="keypad-btn" onclick="pressPin('1')">1</button>
+        <button class="keypad-btn" onclick="pressPin('2')">2</button>
+        <button class="keypad-btn" onclick="pressPin('3')">3</button>
+        <button class="keypad-btn" onclick="pressPin('4')">4</button>
+        <button class="keypad-btn" onclick="pressPin('5')">5</button>
+        <button class="keypad-btn" onclick="pressPin('6')">6</button>
+        <button class="keypad-btn" onclick="pressPin('7')">7</button>
+        <button class="keypad-btn" onclick="pressPin('8')">8</button>
+        <button class="keypad-btn" onclick="pressPin('9')">9</button>
+        <button class="keypad-btn del" onclick="deletePin()">DEL</button>
+        <button class="keypad-btn" onclick="pressPin('0')">0</button>
+        <button class="keypad-btn" onclick="submitPin()" style="color: #39ff88; border-color: #39ff88;">OK</button>
+      </div>
+
+      <div id="pin-error" class="pin-error">PIN SALAH, COBA LAGI!</div>
+    </div>
+
     <img src="logo.png" alt="MG Store Logo" class="brand-logo">
     <div class="badge"><span class="dot"></span> Offline Cache</div>
     <h1>Webkit by Dreams Playstation</h1>
@@ -395,100 +546,184 @@
 
 <script>
 (function(){
-    var app = window.applicationCache;
-    var fill = document.getElementById("fill");
-    var percent = document.getElementById("percent");
-    var status = document.getElementById("status");
-    var detail = document.getElementById("detail");
-    var backBtn = document.getElementById("back");
-    var finished = false;
+    // =========================================
+    // LOGIKA KEYPAD VIRTUAL & PIN
+    // =========================================
+    var pinScreen = document.getElementById("pin-screen");
+    var pinError = document.getElementById("pin-error");
+    var dots = [
+        document.getElementById("dot-1"),
+        document.getElementById("dot-2"),
+        document.getElementById("dot-3"),
+        document.getElementById("dot-4")
+    ];
+    
+    var currentPin = "";
+    var correctPin = "2004";
+    var isUnlocked = false;
 
-    function goSameTab() {
-        try {
-            window.location.replace("index.html");
-        } catch (e) {
-            window.location.href = "index.html";
+    // Fungsi untuk input angka
+    window.pressPin = function(num) {
+        if (currentPin.length < 4) {
+            currentPin += num;
+            updateDots();
+            pinError.style.visibility = "hidden"; // Sembunyikan error saat mulai ngetik lagi
+            
+            // Jika sudah 4 digit, otomatis cek (opsional, biar cepat)
+            if (currentPin.length === 4) {
+                submitPin();
+            }
         }
     }
 
-    if (backBtn) {
-        backBtn.addEventListener("click", function(ev){
-            ev.preventDefault();
-            goSameTab();
-        });
+    // Fungsi untuk hapus angka (Backspace)
+    window.deletePin = function() {
+        if (currentPin.length > 0) {
+            currentPin = currentPin.slice(0, -1);
+            updateDots();
+        }
     }
 
-    function setProgress(p, msg, info) {
-        p = Math.max(0, Math.min(100, p));
-        fill.style.width = p + "%";
-        percent.textContent = p + "%";
-        status.textContent = msg;
-        detail.textContent = info || "";
-    }
-
-    function finish(msg, info) {
-        if (finished) return;
-        finished = true;
-        setProgress(100, msg, info || "Opening AfterGlow PS4...");
-        window.setTimeout(goSameTab, 150);
-    }
-
-    if (!app) {
-        setProgress(0, "Application Cache unavailable", "This browser does not support the host cache.");
-        return;
-    }
-
-    app.addEventListener("checking", function(){
-        setProgress(0, "Checking AfterGlow PS4 cache...", "Checking the manifest version");
-    }, false);
-
-    app.addEventListener("downloading", function(){
-        setProgress(0, "Caching AfterGlow PS4 files...", "Downloading required host files");
-    }, false);
-
-    app.addEventListener("progress", function(e){
-        var total = e.total || 0;
-        var loaded = e.loaded || 0;
-        var p = total ? Math.floor((loaded / total) * 100) : 0;
-        setProgress(p, "Caching: " + p + "%", loaded + " / " + total + " resources");
-    }, false);
-
-    app.addEventListener("cached", function(){
-        finish("Cache complete — 100%", "All AfterGlow PS4 files are cached");
-    }, false);
-
-    app.addEventListener("updateready", function(){
-        try { app.swapCache(); } catch (e) {}
-        finish("Cache update complete — 100%", "The new host version is ready");
-    }, false);
-
-    app.addEventListener("noupdate", function(){
-        finish("AfterGlow PS4 cache is up to date — 100%", "No new version is available");
-    }, false);
-
-    app.addEventListener("error", function(){
-        if (app.status !== app.UNCACHED) {
-            finish("Using existing AfterGlow PS4 cache", "Update unavailable; continuing with the saved version");
+    // Fungsi untuk submit PIN
+    window.submitPin = function() {
+        if (currentPin === correctPin) {
+            unlockCache();
         } else {
-            setProgress(0, "Cache download failed", "Check the host connection and reload this page");
+            // Jika salah
+            pinError.style.visibility = "visible";
+            pinScreen.classList.add("shake");
+            setTimeout(function(){
+                pinScreen.classList.remove("shake");
+                currentPin = "";
+                updateDots();
+            }, 400);
         }
-    }, false);
+    }
 
-    app.addEventListener("obsolete", function(){
-        setProgress(0, "Cache is obsolete", "Reload the host to create a fresh cache");
-    }, false);
+    // Update kotak tampilan PIN (Bintang / Bulatan)
+    function updateDots() {
+        for (var i = 0; i < 4; i++) {
+            if (i < currentPin.length) {
+                dots[i].textContent = "●"; // Tampilkan titik jika terisi
+                dots[i].style.color = "var(--ice-cyan)";
+            } else {
+                dots[i].textContent = "";
+            }
+            
+            // Highlight kotak yang sedang aktif diisi
+            if (i === currentPin.length) {
+                dots[i].classList.add("active");
+            } else {
+                dots[i].classList.remove("active");
+            }
+        }
+    }
 
-    if (window.location.search.indexOf("update=1") !== -1) {
-        setProgress(0, "Updating AfterGlowPS4 cache...", "Checking for updated files");
-        window.setTimeout(function(){
-            try { app.update(); }
-            catch (e) { setProgress(0, "Cache update failed", String(e)); }
-        }, 250);
-    } else if (app.status === app.IDLE) {
-        finish("AfterGlow PS4 cache is ready — 100%", "Using the saved host files");
-    } else if (app.status === app.UPDATEREADY) {
-        try { app.swapCache(); } catch (e) {}
-        finish("Cache update complete — 100%", "The new host version is ready");
+    function unlockCache() {
+        pinScreen.style.display = "none";
+        isUnlocked = true;
+        initCache(); // Jalankan fungsi cache setelah PIN benar
+    }
+
+    // =========================================
+    // LOGIKA CACHE (DITAHAN SAMPAI PIN BENAR)
+    // =========================================
+    function initCache() {
+        var app = window.applicationCache;
+        var fill = document.getElementById("fill");
+        var percent = document.getElementById("percent");
+        var status = document.getElementById("status");
+        var detail = document.getElementById("detail");
+        var backBtn = document.getElementById("back");
+        var finished = false;
+
+        function goSameTab() {
+            try {
+                window.location.replace("index.html");
+            } catch (e) {
+                window.location.href = "index.html";
+            }
+        }
+
+        if (backBtn) {
+            backBtn.addEventListener("click", function(ev){
+                ev.preventDefault();
+                goSameTab();
+            });
+        }
+
+        function setProgress(p, msg, info) {
+            p = Math.max(0, Math.min(100, p));
+            fill.style.width = p + "%";
+            percent.textContent = p + "%";
+            status.textContent = msg;
+            detail.textContent = info || "";
+        }
+
+        function finish(msg, info) {
+            if (finished) return;
+            finished = true;
+            setProgress(100, msg, info || "Opening AfterGlow PS4...");
+            window.setTimeout(goSameTab, 150);
+        }
+
+        if (!app) {
+            setProgress(0, "Application Cache unavailable", "This browser does not support the host cache.");
+            return;
+        }
+
+        app.addEventListener("checking", function(){
+            setProgress(0, "Checking AfterGlow PS4 cache...", "Checking the manifest version");
+        }, false);
+
+        app.addEventListener("downloading", function(){
+            setProgress(0, "Caching AfterGlow PS4 files...", "Downloading required host files");
+        }, false);
+
+        app.addEventListener("progress", function(e){
+            var total = e.total || 0;
+            var loaded = e.loaded || 0;
+            var p = total ? Math.floor((loaded / total) * 100) : 0;
+            setProgress(p, "Caching: " + p + "%", loaded + " / " + total + " resources");
+        }, false);
+
+        app.addEventListener("cached", function(){
+            finish("Cache complete — 100%", "All AfterGlow PS4 files are cached");
+        }, false);
+
+        app.addEventListener("updateready", function(){
+            try { app.swapCache(); } catch (e) {}
+            finish("Cache update complete — 100%", "The new host version is ready");
+        }, false);
+
+        app.addEventListener("noupdate", function(){
+            finish("AfterGlow PS4 cache is up to date — 100%", "No new version is available");
+        }, false);
+
+        app.addEventListener("error", function(){
+            if (app.status !== app.UNCACHED) {
+                finish("Using existing AfterGlow PS4 cache", "Update unavailable; continuing with the saved version");
+            } else {
+                setProgress(0, "Cache download failed", "Check the host connection and reload this page");
+            }
+        }, false);
+
+        app.addEventListener("obsolete", function(){
+            setProgress(0, "Cache is obsolete", "Reload the host to create a fresh cache");
+        }, false);
+
+        if (window.location.search.indexOf("update=1") !== -1) {
+            setProgress(0, "Updating AfterGlowPS4 cache...", "Checking for updated files");
+            window.setTimeout(function(){
+                try { app.update(); }
+                catch (e) { setProgress(0, "Cache update failed", String(e)); }
+            }, 250);
+        } else if (app.status === app.IDLE) {
+            finish("AfterGlow PS4 cache is ready — 100%", "Using the saved host files");
+        } else if (app.status === app.UPDATEREADY) {
+            try { app.swapCache(); } catch (e) {}
+            finish("Cache update complete — 100%", "The new host version is ready");
+        }
     }
 })();
 </script>
